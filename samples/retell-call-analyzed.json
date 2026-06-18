@@ -1,0 +1,24 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_demo_hvac_001",
+    "call_type": "phone_call",
+    "call_status": "ended",
+    "start_timestamp": 1781806500000,
+    "end_timestamp": 1781806620000,
+    "call_analysis": {
+      "call_successful": true,
+      "custom_analysis_data": {
+        "service_type": "HVAC",
+        "issue_summary": "AC stopped cooling and the home is getting hot.",
+        "urgency": "emergency",
+        "customer_name": "Maria Torres",
+        "phone": "demo-phone-0148",
+        "address_or_zip": "33139",
+        "callback_window": "ASAP",
+        "final_summary": "Emergency HVAC lead. Caller says the AC stopped cooling and the home is getting hot. Caller requested ASAP callback."
+      }
+    },
+    "transcript": "Agent: Thanks for calling CallRandy Home Services. What kind of service do you need help with today?\nUser: My AC stopped cooling and the house is getting hot.\nAgent: I can help get that to dispatch. What is your name?\nUser: Maria Torres.\nAgent: What is the best callback number?\nUser: demo-phone-0148.\nAgent: What is the address or ZIP code?\nUser: 33139.\nAgent: When should dispatch call you back?\nUser: As soon as possible.\nAgent: Thanks. I have the details and will send this to dispatch now."
+  }
+}

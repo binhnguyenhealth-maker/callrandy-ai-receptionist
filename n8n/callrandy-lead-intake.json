@@ -1,0 +1,294 @@
+{
+  "name": "CallRandy Retell Lead Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "callrandy-retell-lead-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b9c9f0a1-9099-4d72-85a1-0e4a70f79c01",
+      "name": "Retell Final Event Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [-760, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "event-is-call-analyzed",
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "call_analyzed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ccac6b5b-1658-4980-b6fa-bbc1f7145f07",
+      "name": "Only Final Analyzed Event",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-520, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "created-at",
+              "name": "created_at",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "call-id",
+              "name": "retell_call_id",
+              "value": "={{ $json.body.call.call_id || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "service-type",
+              "name": "service_type",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.service_type || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "urgency",
+              "name": "urgency",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.urgency || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "customer-name",
+              "name": "customer_name",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.customer_name || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "phone",
+              "name": "phone",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.phone || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "address-or-zip",
+              "name": "address_or_zip",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.address_or_zip || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "callback-window",
+              "name": "callback_window",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.callback_window || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "issue-summary",
+              "name": "issue_summary",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.issue_summary || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "final-summary",
+              "name": "final_summary",
+              "value": "={{ $json.body.call.call_analysis?.custom_analysis_data?.final_summary || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "source",
+              "name": "source",
+              "value": "Retell inbound demo",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2dfe939-4273-4ed3-8143-b338d21c956d",
+      "name": "Normalize Lead Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-240, -80]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "[YOUR_GOOGLE_SHEET_ID]",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "CallRandy Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Created At": "={{ $json.created_at }}",
+            "Retell Call ID": "={{ $json.retell_call_id }}",
+            "Service Type": "={{ $json.service_type }}",
+            "Urgency": "={{ $json.urgency }}",
+            "Customer Name": "={{ $json.customer_name }}",
+            "Phone": "={{ $json.phone }}",
+            "Address Or ZIP": "={{ $json.address_or_zip }}",
+            "Callback Window": "={{ $json.callback_window }}",
+            "Issue Summary": "={{ $json.issue_summary }}",
+            "Final Summary": "={{ $json.final_summary }}",
+            "Source": "={{ $json.source }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "fdbd9db1-7701-40aa-bb2a-f42853a08f12",
+      "name": "Append Lead To Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [40, -180],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "[SET_IN_N8N]",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "[YOUR_DISPATCH_EMAIL]",
+        "subject": "={{ '[CallRandy] ' + $json.urgency.toUpperCase() + ' ' + $json.service_type + ' lead - ' + $json.customer_name }}",
+        "message": "={{ 'Customer: ' + $json.customer_name + '\\nPhone: ' + $json.phone + '\\nService: ' + $json.service_type + '\\nUrgency: ' + $json.urgency + '\\nIssue: ' + $json.issue_summary + '\\nAddress/ZIP: ' + $json.address_or_zip + '\\nCallback window: ' + $json.callback_window + '\\nRetell call id: ' + $json.retell_call_id }}",
+        "options": {}
+      },
+      "id": "d8df0f7f-6e98-44c0-a89f-e20cecc7fa77",
+      "name": "Send Dispatcher Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [40, 40],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "[SET_IN_N8N]",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"status\":\"accepted\",\"call_id\":\"{{ $json.retell_call_id }}\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "acd18c1a-0737-4cf4-ad7b-f25f3d4cd75e",
+      "name": "Respond Accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [320, -80]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\":\"ignored\",\"reason\":\"not call_analyzed\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c3b46a54-b36e-4dff-a642-6b908f40f06b",
+      "name": "Respond Ignored",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [-240, 180]
+    },
+    {
+      "parameters": {
+        "content": "## CallRandy Lead Intake\\nProcesses only Retell `call_analyzed` events so each call creates exactly one Google Sheet row and one dispatcher email. Replace placeholder Sheet ID, dispatch email, and credentials inside n8n. Do not commit production webhook URLs or credentials.",
+        "height": 300,
+        "width": 480,
+        "color": 5
+      },
+      "id": "e38c98c4-b32b-4e80-a37f-365ba0b0b635",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-760, -380]
+    }
+  ],
+  "connections": {
+    "Retell Final Event Webhook": {
+      "main": [
+        [
+          {
+            "node": "Only Final Analyzed Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Final Analyzed Event": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Ignored",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Lead Fields": {
+      "main": [
+        [
+          {
+            "node": "Append Lead To Google Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Dispatcher Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-06-18T00:00:00.000Z",
+  "versionId": "callrandy-demo-sanitized"
+}

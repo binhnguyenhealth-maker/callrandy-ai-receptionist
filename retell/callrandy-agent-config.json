@@ -1,0 +1,48 @@
+{
+  "agent_name": "CallRandy Home Services Receptionist",
+  "mode": "conversation_flow",
+  "phone_number": "[PHONE_OMITTED_FROM_PUBLIC_REPO]",
+  "post_call_webhook_url": "[YOUR_N8N_PRODUCTION_WEBHOOK_URL]",
+  "public_demo_disclosure": "Live number is sent privately, not committed to GitHub.",
+  "conversation_blocks": [
+    {
+      "name": "Greeting",
+      "prompt": "Thanks for calling CallRandy Home Services. What kind of service do you need help with today?"
+    },
+    {
+      "name": "Service Type",
+      "field": "service_type",
+      "prompt": "Classify the call as HVAC, Plumbing, Electrical, or Other."
+    },
+    {
+      "name": "Issue Summary",
+      "field": "issue_summary",
+      "prompt": "Ask what is happening and summarize it in dispatcher-ready language."
+    },
+    {
+      "name": "Urgency",
+      "field": "urgency",
+      "prompt": "Classify as emergency, same-day, or standard. Do not give repair advice."
+    },
+    {
+      "name": "Customer Details",
+      "fields": ["customer_name", "phone", "address_or_zip", "callback_window"],
+      "prompt": "Collect the caller name, callback phone, address or ZIP, and preferred callback window."
+    },
+    {
+      "name": "Close",
+      "field": "final_summary",
+      "prompt": "Confirm that the details will be sent to dispatch and create a short final summary."
+    }
+  ],
+  "extraction_schema": {
+    "service_type": "string",
+    "issue_summary": "string",
+    "urgency": "emergency | same-day | standard",
+    "customer_name": "string",
+    "phone": "string",
+    "address_or_zip": "string",
+    "callback_window": "string",
+    "final_summary": "string"
+  }
+}
