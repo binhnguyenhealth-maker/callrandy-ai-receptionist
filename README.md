@@ -8,6 +8,16 @@ Live sanitized dashboard: <https://callrandy-ai-receptionist.vercel.app/>
 
 Fallback dashboard mirror: <https://binhnguyenhealth-maker.github.io/callrandy-ai-receptionist/>
 
+## Demo Screenshots
+
+### Dispatch dashboard
+
+![CallRandy sanitized dispatch dashboard](docs/assets/callrandy-dashboard.png)
+
+### n8n lead-intake workflow
+
+![CallRandy n8n workflow routing final Retell events to Google Sheets and Gmail](docs/assets/callrandy-n8n-workflow.png)
+
 ## Demo Flow
 
 ```mermaid
