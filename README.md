@@ -4,6 +4,8 @@ CallRandy is a live-ready Retell + n8n demo for inbound home-service calls. It s
 
 This repo is sanitized for public review. It does not include API keys, live phone numbers, private webhook URLs, Gmail credentials, or real transcripts.
 
+Live sanitized dashboard: <https://binhnguyenhealth-maker.github.io/callrandy-ai-receptionist/>
+
 ## Demo Flow
 
 ```mermaid
@@ -75,6 +77,7 @@ Then open `http://localhost:3000`.
 ```bash
 npm test
 npm run build
+npm run build:pages
 ```
 
 ## Live Setup Checklist
