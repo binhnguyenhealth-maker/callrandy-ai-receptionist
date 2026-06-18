@@ -16,7 +16,7 @@ Target length: 90 seconds.
 5. Show n8n receiving the final analyzed event.
 6. Show the Google Sheet row created.
 7. Show the Gmail dispatcher alert.
-8. Show the public sanitized dashboard: https://binhnguyenhealth-maker.github.io/callrandy-ai-receptionist/
+8. Show the public sanitized dashboard: https://callrandy-ai-receptionist.vercel.app/
 9. Close with: "For a $250 pilot, I would scope this to one agent, one n8n workflow, one integration target, and one revision round against your written spec."
 
 ## Do Not Show

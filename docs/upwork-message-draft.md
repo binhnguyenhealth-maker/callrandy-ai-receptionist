@@ -7,7 +7,7 @@ I built a live CallRandy demo around the same stack you described: Retell for th
 The demo handles urgent HVAC, plumbing, and electrical calls, captures structured lead fields, writes the lead to a Google Sheet, and sends a dispatcher email alert. I kept it intentionally simple so it can be adapted to your actual client specs without overbuilding before you share them.
 
 GitHub: https://github.com/binhnguyenhealth-maker/callrandy-ai-receptionist
-Dashboard: https://binhnguyenhealth-maker.github.io/callrandy-ai-receptionist/
+Dashboard: https://callrandy-ai-receptionist.vercel.app/
 Loom: [ADD_LOOM_URL]
 Private demo number: [SEND_IN_UPWORK_MESSAGE_ONLY]
 
